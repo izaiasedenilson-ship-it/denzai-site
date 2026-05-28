@@ -1,0 +1,494 @@
+```html
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Denzai Cosméticos</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:'Montserrat',sans-serif;
+    }
+
+    body{
+      background:#0a0a0a;
+      color:white;
+      overflow-x:hidden;
+    }
+
+    html{
+      scroll-behavior:smooth;
+    }
+
+    header{
+      position:fixed;
+      width:100%;
+      top:0;
+      z-index:999;
+      padding:22px 8%;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      background:rgba(0,0,0,0.65);
+      backdrop-filter:blur(14px);
+      border-bottom:1px solid rgba(255,255,255,0.05);
+    }
+
+    .logo{
+      font-size:32px;
+      font-weight:800;
+      letter-spacing:3px;
+      color:#d4af37;
+    }
+
+    nav a{
+      color:white;
+      text-decoration:none;
+      margin-left:35px;
+      font-size:15px;
+      transition:0.3s;
+    }
+
+    nav a:hover{
+      color:#d4af37;
+    }
+
+    .hero{
+      height:100vh;
+      display:flex;
+      align-items:center;
+      padding:0 8%;
+      background:
+      linear-gradient(to right, rgba(0,0,0,0.88), rgba(0,0,0,0.4)),
+      url('https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?q=80&w=1974&auto=format&fit=crop');
+      background-size:cover;
+      background-position:center;
+    }
+
+    .hero-content{
+      max-width:700px;
+    }
+
+    .hero-content h1{
+      font-size:72px;
+      line-height:1.1;
+      margin-bottom:25px;
+      font-weight:800;
+    }
+
+    .hero-content h1 span{
+      color:#d4af37;
+    }
+
+    .hero-content p{
+      color:#d9d9d9;
+      line-height:1.9;
+      margin-bottom:35px;
+      font-size:18px;
+      max-width:600px;
+    }
+
+    .buttons{
+      display:flex;
+      gap:20px;
+      flex-wrap:wrap;
+    }
+
+    .btn{
+      padding:16px 34px;
+      border-radius:60px;
+      text-decoration:none;
+      font-weight:700;
+      transition:0.3s;
+      display:inline-block;
+    }
+
+    .btn-gold{
+      background:#d4af37;
+      color:black;
+    }
+
+    .btn-gold:hover{
+      background:white;
+      transform:translateY(-3px);
+    }
+
+    .btn-outline{
+      border:2px solid #d4af37;
+      color:#d4af37;
+    }
+
+    .btn-outline:hover{
+      background:#d4af37;
+      color:black;
+    }
+
+    section{
+      padding:110px 8%;
+    }
+
+    .section-title{
+      text-align:center;
+      margin-bottom:70px;
+    }
+
+    .section-title h2{
+      font-size:48px;
+      color:#d4af37;
+      margin-bottom:15px;
+    }
+
+    .section-title p{
+      color:#bbb;
+    }
+
+    .cards{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+      gap:30px;
+    }
+
+    .card{
+      background:#141414;
+      border-radius:25px;
+      overflow:hidden;
+      transition:0.4s;
+      border:1px solid rgba(255,255,255,0.04);
+    }
+
+    .card:hover{
+      transform:translateY(-10px);
+      box-shadow:0 15px 40px rgba(212,175,55,0.15);
+    }
+
+    .card img{
+      width:100%;
+      height:320px;
+      object-fit:cover;
+    }
+
+    .card-content{
+      padding:28px;
+    }
+
+    .card-content h3{
+      color:#d4af37;
+      margin-bottom:12px;
+      font-size:24px;
+    }
+
+    .card-content p{
+      color:#cfcfcf;
+      line-height:1.8;
+      font-size:15px;
+    }
+
+    .about{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+      gap:60px;
+      align-items:center;
+    }
+
+    .about img{
+      width:100%;
+      border-radius:30px;
+    }
+
+    .about-text h2{
+      font-size:48px;
+      color:#d4af37;
+      margin-bottom:25px;
+    }
+
+    .about-text p{
+      line-height:2;
+      color:#cfcfcf;
+      margin-bottom:20px;
+    }
+
+    .benefits{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+      gap:25px;
+    }
+
+    .benefit{
+      background:#151515;
+      padding:40px 30px;
+      border-radius:22px;
+      text-align:center;
+      transition:0.3s;
+    }
+
+    .benefit:hover{
+      background:#1f1f1f;
+    }
+
+    .benefit h4{
+      color:#d4af37;
+      margin:18px 0;
+      font-size:22px;
+    }
+
+    .benefit p{
+      color:#ccc;
+      line-height:1.8;
+      font-size:14px;
+    }
+
+    .cta{
+      background:linear-gradient(135deg,#d4af37,#f4d77a);
+      border-radius:40px;
+      text-align:center;
+      padding:90px 40px;
+      color:black;
+    }
+
+    .cta h2{
+      font-size:52px;
+      margin-bottom:20px;
+      font-weight:800;
+    }
+
+    .cta p{
+      max-width:700px;
+      margin:auto;
+      line-height:1.8;
+      margin-bottom:35px;
+      font-weight:500;
+    }
+
+    footer{
+      background:black;
+      text-align:center;
+      padding:35px;
+      color:#777;
+      font-size:14px;
+    }
+
+    @media(max-width:768px){
+
+      header{
+        padding:20px;
+      }
+
+      nav{
+        display:none;
+      }
+
+      .hero{
+        text-align:center;
+        justify-content:center;
+      }
+
+      .hero-content h1{
+        font-size:46px;
+      }
+
+      .hero-content p{
+        font-size:16px;
+      }
+
+      .buttons{
+        justify-content:center;
+      }
+
+      .section-title h2,
+      .about-text h2,
+      .cta h2{
+        font-size:36px;
+      }
+    }
+
+  </style>
+</head>
+<body>
+
+<header>
+
+  <div class="logo">DENZAI</div>
+
+  <nav>
+    <a href="#">Início</a>
+    <a href="#produtos">Produtos</a>
+    <a href="#sobre">Sobre</a>
+    <a href="#beneficios">Benefícios</a>
+    <a href="#contato">Contato</a>
+  </nav>
+
+</header>
+
+<section class="hero">
+
+  <div class="hero-content">
+
+    <h1>
+      Cosméticos de <span>alta performance</span>
+    </h1>
+
+    <p>
+      Descubra a excelência da Denzai Cosméticos.
+      Produtos capilares, géis especiais e sabonetes íntimos
+      desenvolvidos para elevar sua autoestima, beleza e confiança.
+    </p>
+
+    <div class="buttons">
+      <a href="#" class="btn btn-gold">Comprar Agora</a>
+      <a href="#" class="btn btn-outline">Ver Catálogo</a>
+    </div>
+
+  </div>
+
+</section>
+
+<section id="produtos">
+
+  <div class="section-title">
+    <h2>Nossos Produtos</h2>
+    <p>Qualidade premium para seus cuidados diários.</p>
+  </div>
+
+  <div class="cards">
+
+    <div class="card">
+
+      <img src="https://images.unsplash.com/photo-1526947425960-945c6e72858f?q=80&w=1965&auto=format&fit=crop">
+
+      <div class="card-content">
+        <h3>Linha Capilar</h3>
+
+        <p>
+          Fórmulas modernas para hidratação, fortalecimento e brilho intenso.
+        </p>
+      </div>
+
+    </div>
+
+    <div class="card">
+
+      <img src="https://images.unsplash.com/photo-1556228578-8c89e6adf883?q=80&w=1974&auto=format&fit=crop">
+
+      <div class="card-content">
+        <h3>Gel Premium</h3>
+
+        <p>
+          Performance superior com textura suave e acabamento refinado.
+        </p>
+      </div>
+
+    </div>
+
+    <div class="card">
+
+      <img src="https://images.unsplash.com/photo-1612817288484-6f916006741a?q=80&w=1974&auto=format&fit=crop">
+
+      <div class="card-content">
+        <h3>Sabonete Íntimo</h3>
+
+        <p>
+          Frescor, proteção e cuidado íntimo com ingredientes selecionados.
+        </p>
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<section id="sobre">
+
+  <div class="about">
+
+    <img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?q=80&w=1974&auto=format&fit=crop">
+
+    <div class="about-text">
+
+      <h2>Sobre a Denzai</h2>
+
+      <p>
+        A Denzai Cosméticos nasceu com o propósito de unir
+        tecnologia, beleza e bem-estar em produtos premium.
+      </p>
+
+      <p>
+        Nossa missão é entregar qualidade, confiança e resultados
+        reais para homens e mulheres que valorizam autocuidado.
+      </p>
+
+      <a href="#" class="btn btn-gold">Conhecer Marca</a>
+
+    </div>
+
+  </div>
+
+</section>
+
+<section id="beneficios">
+
+  <div class="section-title">
+    <h2>Por que escolher a Denzai?</h2>
+    <p>Excelência em cada detalhe.</p>
+  </div>
+
+  <div class="benefits">
+
+    <div class="benefit">
+      <h4>Alta Tecnologia</h4>
+      <p>Desenvolvimento moderno para máxima performance.</p>
+    </div>
+
+    <div class="benefit">
+      <h4>Qualidade Premium</h4>
+      <p>Ingredientes selecionados e fórmulas avançadas.</p>
+    </div>
+
+    <div class="benefit">
+      <h4>Resultados Reais</h4>
+      <p>Produtos criados para transformar sua rotina.</p>
+    </div>
+
+    <div class="benefit">
+      <h4>Cuidado Diário</h4>
+      <p>Proteção, hidratação e bem-estar todos os dias.</p>
+    </div>
+
+  </div>
+
+</section>
+
+<section id="contato">
+
+  <div class="cta">
+
+    <h2>Eleve sua autoestima com a Denzai</h2>
+
+    <p>
+      Conheça nossa linha completa de cosméticos e descubra
+      uma nova experiência em cuidados pessoais.
+    </p>
+
+    <a href="#" class="btn btn-outline">
+      Falar no WhatsApp
+    </a>
+
+  </div>
+
+</section>
+
+<footer>
+  © 2026 Denzai Cosméticos — Todos os direitos reservados.
+</footer>
+
+</body>
+</html>
+```
